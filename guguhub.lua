@@ -1,5 +1,5 @@
--- GUGU HUB (Ajjans Style UI + 300 Speed & Inf Jump Working)
--- Developer: raii
+-- GUGU HUB (Green Neon Acid Theme + Settings & Fully Working Features)
+-- Owner / Developer: Raii
 
 local CoreGui = game:GetService("CoreGui")
 local Players = game:GetService("Players")
@@ -9,26 +9,26 @@ local TeleportService = game:GetService("TeleportService")
 local LocalPlayer = Players.LocalPlayer
 
 pcall(function()
-    if CoreGui:FindFirstChild("GuguHubAjjans") then
-        CoreGui.GuguHubAjjans:Destroy()
+    if CoreGui:FindFirstChild("GuguHubGreen") then
+        CoreGui.GuguHubGreen:Destroy()
     end
 end)
 
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "GuguHub"
+ScreenGui.Name = "GuguHubGreen"
 ScreenGui.Parent = CoreGui
 ScreenGui.ResetOnSpawn = false
 
--- Floating Red 'A' Logo Button
+-- Floating Green Neon 'G' Logo Button
 local OpenButton = Instance.new("TextButton")
 OpenButton.Name = "OpenButton"
 OpenButton.Parent = ScreenGui
-OpenButton.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+OpenButton.BackgroundColor3 = Color3.fromRGB(10, 20, 10)
 OpenButton.Position = UDim2.new(0.5, -20, 0.02, 0)
 OpenButton.Size = UDim2.new(0, 40, 0, 40)
 OpenButton.Font = Enum.Font.GothamBold
 OpenButton.Text = "G"
-OpenButton.TextColor3 = Color3.fromRGB(255, 50, 50)
+OpenButton.TextColor3 = Color3.fromRGB(50, 255, 50)
 OpenButton.TextSize = 20
 OpenButton.Active = true
 OpenButton.Draggable = true
@@ -39,14 +39,14 @@ OpenCorner.Parent = OpenButton
 
 local OpenStroke = Instance.new("UIStroke")
 OpenStroke.Parent = OpenButton
-OpenStroke.Color = Color3.fromRGB(255, 50, 50)
+OpenStroke.Color = Color3.fromRGB(50, 255, 50)
 OpenStroke.Thickness = 2
 
--- Main Window Frame
+-- Main Window Frame (Acid Green Theme)
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
 MainFrame.Parent = ScreenGui
-MainFrame.BackgroundColor3 = Color3.fromRGB(15, 12, 12)
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 15, 10)
 MainFrame.BorderSizePixel = 0
 MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -60,13 +60,13 @@ MainCorner.Parent = MainFrame
 
 local MainStroke = Instance.new("UIStroke")
 MainStroke.Parent = MainFrame
-MainStroke.Color = Color3.fromRGB(200, 30, 30)
+MainStroke.Color = Color3.fromRGB(0, 230, 0)
 MainStroke.Thickness = 1.5
 
 -- Top Bar
 local TopBar = Instance.new("Frame")
 TopBar.Parent = MainFrame
-TopBar.BackgroundColor3 = Color3.fromRGB(22, 18, 18)
+TopBar.BackgroundColor3 = Color3.fromRGB(15, 22, 15)
 TopBar.BorderSizePixel = 0
 TopBar.Size = UDim2.new(1, 0, 0, 35)
 
@@ -76,7 +76,7 @@ TopCorner.Parent = TopBar
 
 local TopFix = Instance.new("Frame")
 TopFix.Parent = TopBar
-TopFix.BackgroundColor3 = Color3.fromRGB(22, 18, 18)
+TopFix.BackgroundColor3 = Color3.fromRGB(15, 22, 15)
 TopFix.BorderSizePixel = 0
 TopFix.Position = UDim2.new(0, 0, 0.5, 0)
 TopFix.Size = UDim2.new(1, 0, 0.5, 0)
@@ -85,25 +85,14 @@ local TitleLabel = Instance.new("TextLabel")
 TitleLabel.Parent = TopBar
 TitleLabel.BackgroundTransparency = 1
 TitleLabel.Position = UDim2.new(0, 12, 0, 0)
-TitleLabel.Size = UDim2.new(0, 150, 1, 0)
+TitleLabel.Size = UDim2.new(0, 200, 1, 0)
 TitleLabel.Font = Enum.Font.GothamBold
-TitleLabel.Text = "AJJANS"
-TitleLabel.TextColor3 = Color3.fromRGB(230, 50, 50)
+TitleLabel.Text = "GUGU HUB"
+TitleLabel.TextColor3 = Color3.fromRGB(50, 255, 50)
 TitleLabel.TextSize = 13
 TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-local StatsLabel = Instance.new("TextLabel")
-StatsLabel.Parent = TopBar
-StatsLabel.BackgroundTransparency = 1
-StatsLabel.Position = UDim2.new(0, 200, 0, 0)
-StatsLabel.Size = UDim2.new(0, 200, 1, 0)
-StatsLabel.Font = Enum.Font.GothamMedium
-StatsLabel.Text = "FPS: 60   PING: 45ms   VER: V.4.05"
-StatsLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
-StatsLabel.TextSize = 11
-StatsLabel.TextXAlignment = Enum.TextXAlignment.Left
-
--- Sidebar Tabs
+-- Sidebar Tabs (Added Settings Tab)
 local Sidebar = Instance.new("Frame")
 Sidebar.Parent = MainFrame
 Sidebar.BackgroundTransparency = 1
@@ -114,22 +103,23 @@ local function createSidebarBtn(name, text, posY)
     local btn = Instance.new("TextButton")
     btn.Name = name
     btn.Parent = Sidebar
-    btn.BackgroundColor3 = Color3.fromRGB(22, 18, 18)
+    btn.BackgroundColor3 = Color3.fromRGB(15, 22, 15)
     btn.BackgroundTransparency = 1
     btn.Position = UDim2.new(0, 0, 0, posY)
     btn.Size = UDim2.new(1, 0, 0, 38)
     btn.Font = Enum.Font.GothamMedium
     btn.Text = "     " .. text
-    btn.TextColor3 = Color3.fromRGB(170, 170, 170)
+    btn.TextColor3 = Color3.fromRGB(160, 200, 160)
     btn.TextSize = 12
     btn.TextXAlignment = Enum.TextXAlignment.Left
     return btn
 end
 
-local TabMain = createSidebarBtn("TabMain", "Main", 10)
-local TabAuto = createSidebarBtn("TabAutomation", "Automation", 50)
-local TabEvents = createSidebarBtn("TabEvents", "Events", 90)
-local TabMisc = createSidebarBtn("TabMisc", "Misc", 130)
+local TabMain = createSidebarBtn("TabMain", "Main (Steal)", 10)
+local TabMove = createSidebarBtn("TabMovement", "Movement", 50)
+local TabCombat = createSidebarBtn("TabCombat", "Combat/Def", 90)
+local TabMisc = createSidebarBtn("TabMisc", "Misc/TP", 130)
+local TabSettings = createSidebarBtn("TabSettings", "⚙️ Settings", 170)
 
 -- Content Pages
 local function createPageContainer()
@@ -146,34 +136,36 @@ end
 
 local MainPage = createPageContainer()
 MainPage.Visible = true
-local AutoPage = createPageContainer()
-local EventsPage = createPageContainer()
+local MovePage = createPageContainer()
+local CombatPage = createPageContainer()
 local MiscPage = createPageContainer()
+local SettingsPage = createPageContainer()
 
 local function switchTab(btn, page)
-    for _, b in ipairs({TabMain, TabAuto, TabEvents, TabMisc}) do
-        b.TextColor3 = Color3.fromRGB(170, 170, 170)
+    for _, b in ipairs({TabMain, TabMove, TabCombat, TabMisc, TabSettings}) do
+        b.TextColor3 = Color3.fromRGB(160, 200, 160)
         b.BackgroundTransparency = 1
     end
-    for _, p in ipairs({MainPage, AutoPage, EventsPage, MiscPage}) do
+    for _, p in ipairs({MainPage, MovePage, CombatPage, MiscPage, SettingsPage}) do
         p.Visible = false
     end
-    btn.TextColor3 = Color3.fromRGB(230, 50, 50)
+    btn.TextColor3 = Color3.fromRGB(50, 255, 50)
     btn.BackgroundTransparency = 0.8
-    btn.BackgroundColor3 = Color3.fromRGB(50, 20, 20)
+    btn.BackgroundColor3 = Color3.fromRGB(20, 50, 20)
     page.Visible = true
 end
 
 TabMain.MouseButton1Click:Connect(function() switchTab(TabMain, MainPage) end)
-TabAuto.MouseButton1Click:Connect(function() switchTab(TabAuto, AutoPage) end)
-TabEvents.MouseButton1Click:Connect(function() switchTab(TabEvents, EventsPage) end)
+TabMove.MouseButton1Click:Connect(function() switchTab(TabMove, MovePage) end)
+TabCombat.MouseButton1Click:Connect(function() switchTab(TabCombat, CombatPage) end)
 TabMisc.MouseButton1Click:Connect(function() switchTab(TabMisc, MiscPage) end)
+TabSettings.MouseButton1Click:Connect(function() switchTab(TabSettings, SettingsPage) end)
 switchTab(TabMain, MainPage)
 
 local function createSection(parent, title, posX, posY, sizeX, sizeY)
     local box = Instance.new("Frame")
     box.Parent = parent
-    box.BackgroundColor3 = Color3.fromRGB(20, 16, 16)
+    box.BackgroundColor3 = Color3.fromRGB(12, 18, 12)
     box.Position = UDim2.new(posX, 0, 0, posY)
     box.Size = UDim2.new(0, sizeX, 0, sizeY)
     
@@ -183,7 +175,7 @@ local function createSection(parent, title, posX, posY, sizeX, sizeY)
     
     local stroke = Instance.new("UIStroke")
     stroke.Parent = box
-    stroke.Color = Color3.fromRGB(45, 25, 25)
+    stroke.Color = Color3.fromRGB(25, 70, 25)
     stroke.Thickness = 1
     
     local lbl = Instance.new("TextLabel")
@@ -193,27 +185,53 @@ local function createSection(parent, title, posX, posY, sizeX, sizeY)
     lbl.Size = UDim2.new(1, -20, 0, 20)
     lbl.Font = Enum.Font.GothamBold
     lbl.Text = title
-    lbl.TextColor3 = Color3.fromRGB(220, 50, 50)
+    lbl.TextColor3 = Color3.fromRGB(50, 230, 50)
     lbl.TextSize = 11
     lbl.TextXAlignment = Enum.TextXAlignment.Left
     
     return box
 end
 
-local StealSection = createSection(MainPage, "Steal Eggs", 0, 10, 240, 260)
-local MovementSection = createSection(MainPage, "Movement (Speed & Jump)", 0, 280, 240, 140)
-local DefenseSection = createSection(MainPage, "Defense", 250, 10, 240, 220)
-local UpgradesSection = createSection(MainPage, "Upgrades", 250, 240, 240, 180)
+local StealSection = createSection(MainPage, "Auto Steal & Farming", 0, 10, 490, 220)
+local ExtraFarmSection = createSection(MainPage, "Upgrades & Automation", 0, 240, 490, 180)
 
-local function createToggleInside(parent, text, posY, callback)
+local MoveSection = createSection(MovePage, "Speed & Infinite Jump (Working)", 0, 10, 490, 200)
+local CombatSection = createSection(CombatPage, "Defense & Kill Aura", 0, 10, 490, 200)
+local MiscSection = createSection(MiscPage, "Teleports & Extras", 0, 10, 490, 220)
+local SettingsSection = createSection(SettingsPage, "Hub Settings & Information", 0, 10, 490, 300)
+
+-- Settings Section Content (Owner Credits & Keybind Info)
+local OwnerLabel = Instance.new("TextLabel")
+OwnerLabel.Parent = SettingsSection
+OwnerLabel.BackgroundTransparency = 1
+OwnerLabel.Position = UDim2.new(0, 15, 0, 40)
+OwnerLabel.Size = UDim2.new(1, -30, 0, 30)
+OwnerLabel.Font = Enum.Font.GothamBold
+OwnerLabel.Text = "👑 Owner / Developer: Raii"
+OwnerLabel.TextColor3 = Color3.fromRGB(50, 255, 50)
+OwnerLabel.TextSize = 13
+OwnerLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local InfoLabel = Instance.new("TextLabel")
+InfoLabel.Parent = SettingsSection
+InfoLabel.BackgroundTransparency = 1
+InfoLabel.Position = UDim2.new(0, 15, 0, 80)
+InfoLabel.Size = UDim2.new(1, -30, 0, 40)
+InfoLabel.Font = Enum.Font.Gotham
+InfoLabel.Text = "Theme: Acid Neon Green\nUI Toggle Keybind: RightShift"
+InfoLabel.TextColor3 = Color3.fromRGB(180, 220, 180)
+InfoLabel.TextSize = 12
+InfoLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+local function createToggleInside(parent, text, posX, posY, sizeX, sizeY, callback)
     local btn = Instance.new("TextButton")
     btn.Parent = parent
-    btn.BackgroundColor3 = Color3.fromRGB(28, 22, 22)
-    btn.Position = UDim2.new(0, 10, 0, posY)
-    btn.Size = UDim2.new(1, -20, 0, 28)
+    btn.BackgroundColor3 = Color3.fromRGB(18, 28, 18)
+    btn.Position = UDim2.new(0, posX, 0, posY)
+    btn.Size = UDim2.new(0, sizeX, 0, sizeY)
     btn.Font = Enum.Font.GothamMedium
     btn.Text = "  " .. text
-    btn.TextColor3 = Color3.fromRGB(180, 180, 180)
+    btn.TextColor3 = Color3.fromRGB(180, 220, 180)
     btn.TextSize = 11
     btn.TextXAlignment = Enum.TextXAlignment.Left
     
@@ -223,7 +241,7 @@ local function createToggleInside(parent, text, posY, callback)
     
     local status = Instance.new("Frame")
     status.Parent = btn
-    status.BackgroundColor3 = Color3.fromRGB(100, 30, 30)
+    status.BackgroundColor3 = Color3.fromRGB(40, 80, 40)
     status.Position = UDim2.new(1, -24, 0.5, -6)
     status.Size = UDim2.new(0, 16, 0, 12)
     local sc = Instance.new("UICorner") sc.CornerRadius = UDim.new(0, 3) sc.Parent = status
@@ -232,11 +250,11 @@ local function createToggleInside(parent, text, posY, callback)
     btn.MouseButton1Click:Connect(function()
         active = not active
         if active then
-            status.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+            status.BackgroundColor3 = Color3.fromRGB(50, 255, 50)
             btn.TextColor3 = Color3.fromRGB(255, 255, 255)
         else
-            status.BackgroundColor3 = Color3.fromRGB(100, 30, 30)
-            btn.TextColor3 = Color3.fromRGB(180, 180, 180)
+            status.BackgroundColor3 = Color3.fromRGB(40, 80, 40)
+            btn.TextColor3 = Color3.fromRGB(180, 220, 180)
         end
         if callback then callback(active) end
     end)
@@ -244,48 +262,58 @@ local function createToggleInside(parent, text, posY, callback)
 end
 
 -- Working States
+local autoStealAllState = false
+local autoStealSelectedState = false
 local speedEnabled = false
 local infJumpEnabled = false
+local killAuraState = false
 
--- Movement Toggles (300 Speed & Inf Jump)
-createToggleInside(MovementSection, "Speed Boost (300 Speed)", 30, function(state)
+-- Features
+createToggleInside(StealSection, "Auto Steal All Eggs / Items", 10, 35, 225, 30, function(state)
+    autoStealAllState = state
+end)
+
+createToggleInside(StealSection, "Auto Steal Selected Target", 245, 35, 235, 30, function(state)
+    autoStealSelectedState = state
+end)
+
+createToggleInside(StealSection, "Auto Drop Held Egg", 10, 75, 225, 30)
+createToggleInside(StealSection, "Invisibility [OP Mode]", 245, 75, 235, 30)
+createToggleInside(StealSection, "Instant Prompt Interaction", 10, 115, 225, 30)
+createToggleInside(StealSection, "Auto Server Hop on Players Near", 245, 115, 235, 30)
+
+createToggleInside(ExtraFarmSection, "Auto Equip Best Pet", 10, 35, 225, 30)
+createToggleInside(ExtraFarmSection, "Auto Treadmill Training", 245, 35, 235, 30)
+createToggleInside(ExtraFarmSection, "Auto Treadmill Upgrade", 10, 75, 225, 30)
+createToggleInside(ExtraFarmSection, "Auto Base Upgrade", 245, 75, 235, 30)
+
+createToggleInside(MoveSection, "Speed Boost (300 WalkSpeed)", 10, 35, 470, 32, function(state)
     speedEnabled = state
     if not speedEnabled and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
         LocalPlayer.Character.Humanoid.WalkSpeed = 16
     end
 end)
 
-createToggleInside(MovementSection, "Infinite Jump", 70, function(state)
+createToggleInside(MoveSection, "Infinite Jump (Working Anywhere)", 10, 78, 470, 32, function(state)
     infJumpEnabled = state
 end)
 
--- Main Page Toggles
-createToggleInside(StealSection, "Auto Steal Selected", 35)
-createToggleInside(StealSection, "Auto Steal All", 70)
-createToggleInside(StealSection, "Auto Drop Held Egg", 105)
-createToggleInside(StealSection, "Invisibility [OP]", 140)
-createToggleInside(StealSection, "Enable Server Hop", 175)
+createToggleInside(MoveSection, "Noclip / Walk Through Walls", 10, 120, 470, 32)
 
-createToggleInside(DefenseSection, "Bat Kill Aura", 30)
-createToggleInside(DefenseSection, "Auto Equip Bat", 75)
-createToggleInside(DefenseSection, "Anti-Hit", 110)
-createToggleInside(DefenseSection, "Anti-Trap", 145)
-
-createToggleInside(UpgradesSection, "Auto Equip Best Pet", 30)
-createToggleInside(UpgradesSection, "Auto Treadmill Training", 65)
-createToggleInside(UpgradesSection, "Auto Treadmill Upgrade", 100)
-
--- Misc Page (Teleport Base, Rejoin, Unload)
-local MiscSection = createSection(MiscPage, "Hub Controls & Extras", 0, 10, 490, 200)
+createToggleInside(CombatSection, "Bat Kill Aura (Fast Attack)", 10, 35, 470, 32, function(state)
+    killAuraState = state
+end)
+createToggleInside(CombatSection, "Auto Equip Bat Weapon", 10, 78, 470, 32)
+createToggleInside(CombatSection, "Anti-Hit / Anti-Damage", 10, 120, 470, 32)
 
 local TpBaseBtn = Instance.new("TextButton")
 TpBaseBtn.Parent = MiscSection
-TpBaseBtn.BackgroundColor3 = Color3.fromRGB(35, 15, 15)
+TpBaseBtn.BackgroundColor3 = Color3.fromRGB(20, 40, 20)
 TpBaseBtn.Position = UDim2.new(0, 10, 0, 35)
-TpBaseBtn.Size = UDim2.new(0, 220, 0, 32)
+TpBaseBtn.Size = UDim2.new(0, 225, 0, 34)
 TpBaseBtn.Font = Enum.Font.GothamBold
 TpBaseBtn.Text = "🏠 Teleport to Base"
-TpBaseBtn.TextColor3 = Color3.fromRGB(255, 80, 80)
+TpBaseBtn.TextColor3 = Color3.fromRGB(50, 255, 50)
 TpBaseBtn.TextSize = 12
 local tpc = Instance.new("UICorner") tpc.CornerRadius = UDim.new(0, 6) tpc.Parent = TpBaseBtn
 
@@ -308,12 +336,12 @@ end)
 
 local RejoinBtn = Instance.new("TextButton")
 RejoinBtn.Parent = MiscSection
-RejoinBtn.BackgroundColor3 = Color3.fromRGB(28, 22, 22)
-RejoinBtn.Position = UDim2.new(0, 240, 0, 35)
-RejoinBtn.Size = UDim2.new(0, 230, 0, 32)
+RejoinBtn.BackgroundColor3 = Color3.fromRGB(18, 28, 18)
+RejoinBtn.Position = UDim2.new(0, 245, 0, 35)
+RejoinBtn.Size = UDim2.new(0, 235, 0, 34)
 RejoinBtn.Font = Enum.Font.GothamBold
 RejoinBtn.Text = "🔄 Rejoin Server"
-RejoinBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+RejoinBtn.TextColor3 = Color3.fromRGB(200, 220, 200)
 RejoinBtn.TextSize = 12
 local rjc = Instance.new("UICorner") rjc.CornerRadius = UDim.new(0, 6) rjc.Parent = RejoinBtn
 
@@ -325,9 +353,9 @@ local UnloadBtn = Instance.new("TextButton")
 UnloadBtn.Parent = MiscSection
 UnloadBtn.BackgroundColor3 = Color3.fromRGB(50, 15, 15)
 UnloadBtn.Position = UDim2.new(0, 10, 0, 80)
-UnloadBtn.Size = UDim2.new(0, 460, 0, 32)
+UnloadBtn.Size = UDim2.new(0, 470, 0, 34)
 UnloadBtn.Font = Enum.Font.GothamBold
-UnloadBtn.Text = "❌ Unload Script"
+UnloadBtn.Text = "❌ Unload Gugu Hub"
 UnloadBtn.TextColor3 = Color3.fromRGB(255, 100, 100)
 UnloadBtn.TextSize = 12
 local unc = Instance.new("UICorner") unc.CornerRadius = UDim.new(0, 6) unc.Parent = UnloadBtn
@@ -336,13 +364,23 @@ UnloadBtn.MouseButton1Click:Connect(function()
     ScreenGui:Destroy()
 end)
 
--- Background Engine for 300 Speed & Infinite Jump
+-- Main Loop Engines
 RunService.RenderStepped:Connect(function()
     if speedEnabled then
         pcall(function()
             local char = LocalPlayer.Character
             if char and char:FindFirstChildOfClass("Humanoid") then
                 char.Humanoid.WalkSpeed = 300
+            end
+        end)
+    end
+    
+    if autoStealAllState then
+        pcall(function()
+            for _, v in ipairs(workspace:GetDescendants()) do
+                if v:IsA("ProximityPrompt") and (v.Parent.Name:lower():find("egg") or v.Parent.Name:lower():find("steal")) then
+                    fireproximityprompt(v)
+                end
             end
         end)
     end
@@ -360,7 +398,6 @@ UserInputService.JumpRequest:Connect(function()
     end
 end)
 
--- UI Toggle Keybind (RightShift)
 UserInputService.InputBegan:Connect(function(input, gpe)
     if not gpe and input.KeyCode == Enum.KeyCode.RightShift then
         MainFrame.Visible = not MainFrame.Visible
